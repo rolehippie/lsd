@@ -40,7 +40,7 @@ Architecture of the package to install
 #### Default value
 
 ```YAML
-lsd_arch: "{{ ansible_facts['architecture'] }}-unknown-linux-musl"
+lsd_arch: "{{ {'x86_64': 'x86_64-unknown-linux-musl', 'i386': 'i686-unknown-linux-musl', 'i686': 'i686-unknown-linux-musl', 'aarch64': 'aarch64-unknown-linux-musl', 'arm64': 'aarch64-unknown-linux-musl', 'armv6l': 'arm-unknown-linux-gnueabihf', 'armv7l': 'arm-unknown-linux-gnueabihf'}.get(ansible_facts['architecture'], 'x86_64-unknown-linux-musl') }}"
 ```
 
 ### lsd_download
